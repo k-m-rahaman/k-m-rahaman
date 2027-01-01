@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 .stats-venv/
 node_modules/
+scripts/.font-cache/
+PREVIEW.html

@@ -1,20 +1,18 @@
-name: Refresh profile statistics
+name: Refresh Profile Assets
 
 on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/refresh-profile.yml'
-      - 'scripts/**'
-      - 'package.json'
-      - 'requirements.txt'
+      - ".github/workflows/refresh-profile.yml"
+      - "scripts/generate_profile.py"
+      - "requirements.txt"
   schedule:
-    # 01:23 UTC / 06:53 IST; scheduling can be delayed by GitHub.
-    - cron: '23 1 * * *'
+    - cron: "23 1 * * *"
   workflow_dispatch:
 
 concurrency:
-  group: profile-stats-${{ github.ref }}
+  group: profile-assets-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -23,32 +21,29 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          node-version: '24'
-      - name: Install renderers
-        run: |
-          python3 -m venv .stats-venv
-          .stats-venv/bin/python -m pip install -r requirements.txt
-          npm install --no-audit --no-fund
-      - name: Refresh source cards
-        run: .stats-venv/bin/python scripts/fetch_classic_sources.py
-      - name: Render animated cards
-        run: |
-          node scripts/rasterize_classic_sources.cjs
-          .stats-venv/bin/python scripts/build_classic_stats.py
-          .stats-venv/bin/python scripts/write_stats_summary.py
-      - name: Commit statistics
+          python-version: "3.13"
+          cache: "pip"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Generate SVGs from live GitHub data
+        env:
+          GITHUB_USERNAME: k-m-rahaman
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: python scripts/generate_profile.py
+      - name: Commit only if real data changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/classic-stats* assets/stats-summary.md
+          git add assets/*.svg README.md
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh original GitHub statistics"
+            git commit -m "chore(profile): update profile SVGs"
             git push
           fi
