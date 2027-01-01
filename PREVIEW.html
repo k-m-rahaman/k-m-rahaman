@@ -3,37 +3,35 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>k-m-rahaman · Profile Preview</title>
+  <title>k-m-rahaman · Editorial Book Preview</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 32px 16px 76px;
-      background-color: #07090D;
+      padding: 30px 16px 76px;
+      background-color: #EFECE3;
       background-image:
-        radial-gradient(640px circle at 18% 8%, rgba(94, 234, 212, 0.12), transparent 55%),
-        radial-gradient(680px circle at 84% 22%, rgba(56, 189, 248, 0.10), transparent 58%),
-        radial-gradient(620px circle at 50% 88%, rgba(138, 180, 248, 0.08), transparent 60%);
+        radial-gradient(680px circle at 16% 10%, rgba(59, 122, 98, 0.12), transparent 56%),
+        radial-gradient(680px circle at 86% 24%, rgba(212, 166, 106, 0.16), transparent 58%),
+        radial-gradient(620px circle at 50% 90%, rgba(59, 122, 98, 0.09), transparent 62%);
       background-attachment: fixed;
-      color: #F4F4F5;
-      font: 15px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      color: #1E2521;
+      font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     .shell {
-      max-width: 928px;
+      max-width: 932px;
       margin: 0 auto;
-      background: rgba(12, 15, 22, 0.62);
-      backdrop-filter: blur(28px) saturate(145%);
-      -webkit-backdrop-filter: blur(28px) saturate(145%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow:
-        0 34px 90px rgba(0, 0, 0, 0.58),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      background: rgba(248, 245, 238, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid #E2DBD0;
+      box-shadow: 0 28px 70px rgba(43, 38, 30, 0.10);
       border-radius: 28px;
       overflow: hidden;
       transition: max-width 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    :root[data-view="mobile"] .shell { max-width: 460px; }
+    :root[data-view="mobile"] .shell { max-width: 468px; }
     .toolbar {
       display: flex;
       justify-content: space-between;
@@ -41,45 +39,41 @@
       flex-wrap: wrap;
       gap: 10px;
       padding: 14px 22px;
-      background: rgba(255, 255, 255, 0.035);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(252, 251, 248, 0.85);
+      border-bottom: 1px solid #E4DDD0;
     }
-    .brand { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 500; color: #C9CDD3; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #5EEAD4; box-shadow: 0 0 12px rgba(94, 234, 212, 0.7); }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 600; color: #244E3D; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #244E3D; box-shadow: 0 0 10px rgba(36, 78, 61, 0.35); }
     .controls { display: flex; gap: 8px; }
     button {
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: rgba(255, 255, 255, 0.055);
-      backdrop-filter: blur(12px);
-      color: #F4F4F5;
+      border: 1px solid #DCD4C5;
+      background: #FCFBF8;
+      color: #1E2521;
       padding: 7px 14px;
       border-radius: 999px;
-      font: 500 12.5px/1.2 inherit;
+      font: 600 12px/1.2 inherit;
       cursor: pointer;
-      transition: border-color 0.22s ease, background 0.22s ease, transform 0.16s ease;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
     }
-    button:hover { border-color: rgba(94, 234, 212, 0.50); background: rgba(255, 255, 255, 0.10); }
+    button:hover { border-color: #244E3D; background: #F5F2EB; }
     button:active { transform: scale(0.97); }
     article { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
     :root[data-view="mobile"] article { padding: 14px; gap: 12px; }
-    h3 { margin: 10px 0 -4px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #7A8294; }
+    h3 { margin: 10px 0 -4px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #7C847E; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     :root[data-view="mobile"] .grid-3,
     :root[data-view="mobile"] .grid-2 { grid-template-columns: 1fr; }
 
-    /* Apple Liquid Glass hover lift + cursor-reactive refraction spotlight */
     .card {
       position: relative;
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 8px 24px rgba(43, 38, 30, 0.06);
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
     }
-    .card.hero { border-radius: 24px; }
-    .card.pill { border-radius: 15px; }
+    .card.book { border-radius: 26px; }
+    .card.pill { border-radius: 14px; }
     .card.footer { border-radius: 16px; }
     .card::before {
       content: "";
@@ -89,46 +83,33 @@
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.28s ease;
-      background:
-        radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--glow, rgba(94, 234, 212, 0.20)), transparent 62%),
-        radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.06), transparent 70%);
-    }
-    .card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      border: 1px solid rgba(255, 255, 255, 0);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0);
-      transition: border-color 0.28s ease, box-shadow 0.28s ease;
+      background: radial-gradient(
+        280px circle at var(--mx, 50%) var(--my, 50%),
+        var(--glow, rgba(59, 122, 98, 0.14)),
+        transparent 64%
+      );
     }
     .card:hover {
       transform: translateY(-2.5px);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.52);
+      box-shadow: 0 18px 40px rgba(43, 38, 30, 0.11);
     }
     .card:hover::before { opacity: 1; }
-    .card:hover::after {
-      border-color: rgba(255, 255, 255, 0.26);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    }
-
     .card img { width: 100%; height: auto; display: block; }
     .hidden { display: none; }
-    .about-copy { color: #A1A6B0; font-size: 14.5px; margin: 4px 0 0; }
-    .about-copy strong { color: #F4F4F5; font-weight: 600; }
-    .about-list { margin: 4px 0 8px; padding-left: 18px; color: #A1A6B0; font-size: 14px; }
+    .about-copy { color: #5A625C; font-size: 14.5px; margin: 4px 0 0; }
+    .about-copy strong { color: #1E2521; font-weight: 600; }
+    .about-list { margin: 4px 0 8px; padding-left: 18px; color: #5A625C; font-size: 14px; }
     .about-list li { margin: 6px 0; }
-    .about-list strong { color: #F4F4F5; font-weight: 600; }
+    .about-list strong { color: #1E2521; font-weight: 600; }
   </style>
 </head>
 <body>
   <div class="shell">
     <header class="toolbar">
-      <div class="brand"><span class="dot"></span>k-m-rahaman / README.md</div>
+      <div class="brand"><span class="dot"></span>k-m-rahaman · Editorial Folio</div>
       <div class="controls">
         <button id="viewBtn" type="button">Mobile View</button>
-        <button id="replayBtn" type="button">Replay</button>
+        <button id="replayBtn" type="button">Replay Animations</button>
       </div>
     </header>
     <article id="stage"></article>
@@ -140,7 +121,7 @@
     const replayBtn = document.getElementById("replayBtn");
     let view = "desktop";
 
-    function bindCursorGlow() {
+    function bindGlow() {
       stage.querySelectorAll(".card").forEach((el) => {
         el.addEventListener("pointermove", (e) => {
           const r = el.getBoundingClientRect();
@@ -154,24 +135,25 @@
       const t = Date.now();
       const s = view === "mobile" ? "-mobile" : "";
       stage.innerHTML = `
-        <div class="card hero" style="--glow: rgba(94, 234, 212, 0.20)"><img src="./assets/hero${s}.svg?t=${t}" alt="Hero" /></div>
+        <div class="card book" style="--glow: rgba(59, 122, 98, 0.14)"><img src="./assets/hero${s}.svg?t=${t}" alt="Opening Book Hero" /></div>
         <div class="grid-3">
-          <div class="card pill" style="--glow: rgba(201, 205, 211, 0.16)"><img src="./assets/contact-repositories.svg?t=${t}" alt="Repositories" /></div>
-          <div class="card pill" style="--glow: rgba(201, 205, 211, 0.16)"><img src="./assets/contact-linkedin.svg?t=${t}" alt="LinkedIn" /></div>
-          <div class="card pill" style="--glow: rgba(201, 205, 211, 0.16)"><img src="./assets/contact-email.svg?t=${t}" alt="Email" /></div>
+          <div class="card pill" style="--glow: rgba(255, 255, 255, 0.18)"><img src="./assets/contact-repositories.svg?t=${t}" alt="Repositories" /></div>
+          <div class="card pill" style="--glow: rgba(59, 122, 98, 0.12)"><img src="./assets/contact-linkedin.svg?t=${t}" alt="LinkedIn" /></div>
+          <div class="card pill" style="--glow: rgba(212, 166, 106, 0.16)"><img src="./assets/contact-email.svg?t=${t}" alt="Email" /></div>
         </div>
         <h3>Selected Work</h3>
         <div class="grid-2">
-          <div class="card" style="--glow: rgba(94, 234, 212, 0.22)"><img src="./assets/project-ocula.svg?t=${t}" alt="Ocula" /></div>
-          <div class="card" style="--glow: rgba(138, 180, 248, 0.22)"><img src="./assets/project-verba.svg?t=${t}" alt="Verba" /></div>
-          <div class="card" style="--glow: rgba(167, 215, 160, 0.22)"><img src="./assets/project-ecolens.svg?t=${t}" alt="EcoLens" /></div>
-          <div class="card" style="--glow: rgba(227, 192, 141, 0.22)"><img src="./assets/project-dronemap.svg?t=${t}" alt="DroneMap AI" /></div>
+          <div class="card" style="--glow: rgba(59, 122, 98, 0.14)"><img src="./assets/project-ocula.svg?t=${t}" alt="Ocula" /></div>
+          <div class="card" style="--glow: rgba(65, 114, 168, 0.14)"><img src="./assets/project-verba.svg?t=${t}" alt="Verba" /></div>
+          <div class="card" style="--glow: rgba(95, 148, 100, 0.15)"><img src="./assets/project-ecolens.svg?t=${t}" alt="EcoLens" /></div>
+          <div class="card" style="--glow: rgba(196, 134, 84, 0.16)"><img src="./assets/project-dronemap.svg?t=${t}" alt="DroneMap AI" /></div>
         </div>
         <h3>Contributions &amp; Languages</h3>
-        <div class="card" id="conWrap" style="--glow: rgba(94, 234, 212, 0.19)"><img src="./assets/contributions${s}.svg?t=${t}" alt="Contribution Activity Graph" onerror="document.getElementById('conWrap').classList.add('hidden')" /></div>
-        <div class="card" id="lngWrap" style="--glow: rgba(56, 189, 248, 0.17)"><img src="./assets/languages${s}.svg?t=${t}" alt="Languages" onerror="document.getElementById('lngWrap').classList.add('hidden')" /></div>
+        <div class="card book" id="bookWrap" style="--glow: rgba(59, 122, 98, 0.13)"><img src="./assets/stats-book${s}.svg?t=${t}" alt="Stats Book Spread" onerror="document.getElementById('bookWrap').classList.add('hidden')" /></div>
+        <h3>Honors &amp; Distinctions</h3>
+        <div class="card book" id="trpWrap" style="--glow: rgba(212, 166, 106, 0.18)"><img src="./assets/trophies${s}.svg?t=${t}" alt="Honors & Distinctions Seals" onerror="document.getElementById('trpWrap').classList.add('hidden')" /></div>
         <h3>Core Stack</h3>
-        <div class="card" style="--glow: rgba(201, 205, 211, 0.15)"><img src="./assets/stack${s}.svg?t=${t}" alt="Core Stack" /></div>
+        <div class="card" style="--glow: rgba(212, 166, 106, 0.14)"><img src="./assets/stack${s}.svg?t=${t}" alt="Core Stack" /></div>
         <h3>About</h3>
         <p class="about-copy">I'm <strong>Kazi Mustafijur Rahaman</strong>, a <strong>B.Tech CSE (AI/ML)</strong> student and <strong>Aspiring AI Engineer</strong>, based in <strong>Kolkata, India</strong>.</p>
         <p class="about-copy">I learn by building — from data structures and algorithms in C and Python to machine learning projects, web apps, and practical tools like <strong>Ocula</strong> and <strong>Verba</strong> during my AI internship at <strong>CodeAlpha</strong>.</p>
@@ -179,9 +161,9 @@
           <li><strong>Exploring:</strong> Machine Learning, Problem Solving &amp; Full Stack Development.</li>
           <li><strong>Building:</strong> Practical AI/ML projects and clean, usable web applications.</li>
         </ul>
-        <div class="card footer" style="--glow: rgba(94, 234, 212, 0.16)"><img src="./assets/footer.svg?t=${t}" alt="Footer" /></div>
+        <div class="card footer" style="--glow: rgba(59, 122, 98, 0.12)"><img src="./assets/footer.svg?t=${t}" alt="Footer" /></div>
       `;
-      bindCursorGlow();
+      bindGlow();
     }
 
     viewBtn.addEventListener("click", () => {
